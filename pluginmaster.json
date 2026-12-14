@@ -23,8 +23,8 @@
     "Author": "Shintaxo",
     "Name": "Keybind Profiles",
     "InternalName": "KeybindProfiles",
-    "AssemblyVersion": "0.1.5.0",
-    "Description": "Character-specific keyboard profiles with preview and undo.\nChanges primary bindings only, never actions. No automatic job switching.\nOpen with /keybindprofiles. Experimental plugin developed with AI assistance.\nSESSION-ONLY HOTFIX: explicit game-file saving is disabled. After logout or restart you may need to manually reapply your profile. If an old backup is pending, use Undo profile switch before applying again; do not delete your saved profiles.",
+    "AssemblyVersion": "0.2.0.0",
+    "Description": "Save and apply character-specific primary hotbar bindings. Open with /kb or /keybindprofiles.\nApply remembers your selection and restores it after login while the plugin is enabled. Undo remains available. No automatic job switching.\nExperimental: native game-file saving remains disabled; persistence is provided by plugin-assisted restoration, not a KEYBIND file fix. Live reconnect acceptance is required.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Shintaxo/FFXIV-Plugins",
     "Tags": [
@@ -37,13 +37,13 @@
     "LoadSync": false,
     "CanUnloadAsync": false,
     "LoadPriority": 0,
-    "Punchline": "Session-only keybind profiles; fixes the 0.1.4 undo-backup lock.",
+    "Punchline": "Simple profile switching with remembered login restore (experimental).",
     "AcceptsFeedback": true,
-    "Changelog": "0.1.5 HOTFIX: disables unverified explicit game-file saving that blocked 0.1.4. Existing saves are preserved. If an old backup is pending, click Undo profile switch once, then preview/apply your desired profile. Restart persistence is not guaranteed.",
+    "Changelog": "0.2.0: /kb shortcut; select a profile and Apply without manual preview/checkbox steps. Remembers the explicitly applied selection per character and restores it after safe login while the plugin is enabled. Undo and existing profiles retained. Native game-file saving remains disabled; this is plugin-assisted restoration. Live relog/restart acceptance unverified.",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": "1794085118",
-    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/keybindprofiles-v0.1.5/KeybindProfiles-0.1.5.zip",
-    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/keybindprofiles-v0.1.5/KeybindProfiles-0.1.5.zip"
+    "LastUpdate": "1797268918",
+    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/keybindprofiles-v0.2.0/KeybindProfiles-0.2.0.zip",
+    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/keybindprofiles-v0.2.0/KeybindProfiles-0.2.0.zip"
   }
 ]
