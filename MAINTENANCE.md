@@ -60,3 +60,7 @@ Do not delete releases already referenced by installed feeds. Users replacing
 the old Potion-only URL should use just the combined feed to avoid duplicate
 entries. Dev-DLL users must disable that copy before installer installation;
 personal configuration files must not be deleted or replaced by the manifest.
+
+## Retainer Treasure Finder
+
+Source and experimental binary/source assets remain public in Shintaxo/RetainerTreasureFinder. Add/update only its InternalName entry here AFTER audited assets exist; preserve PotionTracker and KeybindProfiles entries exactly. Version0.1.1.0/API15 has57 production-linked fixture tests and successful GitHub CI, but no live-game acceptance. Dry-run/native-off defaults and the one bundled game-test gate remain. Do not remove the native/split uncertainty warning without user game evidence. Keep existing Retainer-only feed reachable for compatibility; users should configure only this shared feed, not both.
