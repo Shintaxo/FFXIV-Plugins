@@ -1,6 +1,6 @@
 # Shintaxo's Dalamud plugins
 
-One custom Dalamud repository for **Potion Tracker**, **Keybind Profiles** and **Retainer Treasure Finder**.
+One custom Dalamud repository for **Potion Tracker**, **Keybind Profiles**, **Retainer Treasure Finder** and **Cursor Halo**.
 This is an unofficial third-party repository, not the official Dalamud catalog.
 
 ## Install
@@ -22,6 +22,13 @@ Dev Plugin Location before installing the feed version. Do not load both copies.
 Keep your existing plugin configuration and profiles. Back up game settings first.
 
 ## Plugins
+
+### [Cursor Halo](CursorHalo/) — 1.0.1
+
+Use `/cursorhalo` to adjust the ring around the original FFXIV cursor, including
+color, thickness and optional glow. Camera drag stabilization awaits in-game testing.
+If you used the development DLL, disable it and remove its Dev Plugin Location
+before installing Cursor Halo from this feed. Keep your configuration.
 
 ### Potion Tracker — 0.4.4
 

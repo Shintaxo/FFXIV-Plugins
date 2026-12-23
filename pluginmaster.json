@@ -74,5 +74,32 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "Changelog": "0.4.4: Direct Retainer withdrawal without a context menu. Experimental; not verified in game."
+  },
+  {
+    "Author": "Shintaxo",
+    "Name": "Cursor Halo",
+    "InternalName": "CursorHalo",
+    "AssemblyVersion": "1.0.1.0",
+    "Description": "Use /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Shintaxo/FFXIV-Plugins",
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Keep track of your FFXIV cursor with a customizable ring.",
+    "AcceptsFeedback": true,
+    "Tags": [
+      "cursor",
+      "ring",
+      "glow"
+    ],
+    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.1/CursorHalo-1.0.1-dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.1/CursorHalo-1.0.1-dalamud.zip",
+    "LastUpdate": 1798043804,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "Changelog": "1.0.1: Keep the ring at the click position during camera rotation. Tested with simulated input. In-game verification pending."
   }
 ]
