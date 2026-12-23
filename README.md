@@ -23,7 +23,7 @@ Keep your existing plugin configuration and profiles. Back up game settings firs
 
 ## Plugins
 
-### [Cursor Halo](CursorHalo/) — 1.0.5
+### [Cursor Halo](CursorHalo/) — 1.0.6
 
 Use `/cursor` or `/cursorhalo` to adjust the ring around the original FFXIV cursor, including
 color, thickness and optional glow.
