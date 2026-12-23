@@ -90,7 +90,8 @@ public sealed class Plugin : IDalamudPlugin
     {
         if (open) DrawSettings();
         if (dirty && (!open || !ImGui.IsMouseDown(ImGuiMouseButton.Left))) Save();
-        if (!client.IsLoggedIn || !RingVisibility.ShouldShow(settings.Enabled, settings.CombatOnly, conditions[ConditionFlag.InCombat]))
+        if (!client.IsLoggedIn || !RingVisibility.ShouldShow(settings.Enabled, settings.CombatOnly,
+                settings.Enabled && settings.CombatOnly && conditions[ConditionFlag.InCombat]))
         {
             ring.Reset();
             return;
@@ -105,13 +106,13 @@ public sealed class Plugin : IDalamudPlugin
 
         // ImGui may lose mouse-down events while FFXIV captures the mouse.
         // Read only the current physical left/right state, never the low toggle bit.
-        bool left = GetAsyncKeyState(0x01) < 0;
-        bool right = GetAsyncKeyState(0x02) < 0;
+        bool left = settings.FreezeOnPress && GetAsyncKeyState(0x01) < 0;
+        bool right = settings.FreezeOnPress && !left && GetAsyncKeyState(0x02) < 0;
         var viewport = ImGui.GetMainViewport();
         var local = ImGui.GetMousePos() - viewport.Pos;
         bool inside = local.X >= 0 && local.Y >= 0 && local.X < viewport.Size.X && local.Y < viewport.Size.Y;
         var center = ring.Resolve(inside ? local : null, left, right,
-                                  ImGui.IsAnyItemActive(), settings.FreezeOnPress);
+                                  (left || right) && ImGui.IsAnyItemActive(), settings.FreezeOnPress);
         if (center is not { } point) return;
         var pos = viewport.Pos + point;
         var ui = RaptureAtkModule.Instance();
@@ -125,7 +126,8 @@ public sealed class Plugin : IDalamudPlugin
         float radius = Math.Clamp(s.Radius, 8, 100);
         float width = Math.Clamp(s.Width, 1, 10);
         var color = s.Color;
-        double time = ImGui.GetTime();
+        bool glowVisible = s.Glow && s.GlowColor.W > 0;
+        double time = s.Cycle || (glowVisible && s.Pulse) ? ImGui.GetTime() : 0;
         if (s.Cycle)
         {
             float phase = (float)(time % 8 / 8 * Math.Tau);
@@ -133,20 +135,21 @@ public sealed class Plugin : IDalamudPlugin
             color = new(Channel(phase), Channel(phase - MathF.Tau / 3), Channel(phase + MathF.Tau / 3), color.W);
         }
 
-        if (s.Glow)
+        if (glowVisible)
         {
             var glow = s.GlowColor;
             float strength = glow.W * (s.Pulse ? .68f + .32f * MathF.Sin((float)(time % 2 * Math.PI)) : 1);
             float spread = Math.Min(Math.Clamp(s.Spread, 1, 30), radius - width / 2 - 1);
-            // Overlapping translucent strokes give a soft falloff on both edges.
-            for (int i = 12; i > 0; --i)
+            int count = GlowProfile.LayerCount(spread);
+            for (int i = 0; i < count; ++i)
             {
-                float t = i / 12f;
-                glow.W = strength * .23f * (1.05f - t);
-                draw.AddCircle(center, radius, ImGui.ColorConvertFloat4ToU32(glow), 0, width + 2 * spread * t);
+                var (offset, alpha) = GlowProfile.Layer(i, count, strength);
+                glow.W = alpha;
+                draw.AddCircle(center, radius, ImGui.ColorConvertFloat4ToU32(glow), 0, width + 2 * spread * offset);
             }
         }
-        draw.AddCircle(center, radius, ImGui.ColorConvertFloat4ToU32(color), 0, width);
+        if (color.W > 0)
+            draw.AddCircle(center, radius, ImGui.ColorConvertFloat4ToU32(color), 0, width);
     }
 
     private void DrawSettings()

@@ -1,4 +1,4 @@
-# Cursor Halo 1.0.5
+# Cursor Halo 1.0.6
 
 Plugin für XIVLauncher mit Dalamud API 15. Der Ring folgt dem Klickpunkt. Das Plugin zeichnet keinen eigenen Mauszeiger und verändert keine Eingaben.
 

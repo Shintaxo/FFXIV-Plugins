@@ -48,3 +48,24 @@ foreach (var (enabled, combatOnly, expected) in new[]
             throw new Exception($"Visibility failed: enabled={enabled}, combatOnly={combatOnly}, step={i}");
 }
 Console.WriteLine("Passed: combat entry and exit with all visibility settings.");
+
+foreach (var (spread, count) in new[] { (1f, 6), (6f, 6), (6.1f, 8), (10f, 8), (12f, 8), (12.1f, 12), (30f, 12) })
+{
+    if (GlowProfile.LayerCount(spread) != count) throw new Exception("Unexpected glow layer count");
+    for (int step = 0; step <= 100; step++)
+    {
+        float strength = step / 100f, original = 1, optimized = 1, previous = 2;
+        for (int i = 12; i > 0; i--)
+            original *= 1 - strength * .23f * (1.05f - i / 12f);
+        for (int i = 0; i < count; i++)
+        {
+            var (offset, alpha) = GlowProfile.Layer(i, count, strength);
+            if (!(offset > 0 && offset <= 1 && offset < previous && alpha >= 0 && alpha <= 1))
+                throw new Exception("Invalid glow layer");
+            optimized *= 1 - alpha;
+            previous = offset;
+        }
+        if (Math.Abs(original - optimized) > 1e-6f) throw new Exception("Glow opacity changed");
+    }
+}
+Console.WriteLine("Passed: glow widths, ordering and combined opacity across 707 cases.");

@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>1.0.5.0</Version>
+    <Version>1.0.6.0</Version>
     <Author>Shintaxo</Author>
     <RepoUrl>https://github.com/Shintaxo/FFXIV-Plugins</RepoUrl>
     <IconUrl>https://raw.githubusercontent.com/Shintaxo/FFXIV-Plugins/d7e2fa1e0a20603bed3572ce459617b6016ab2a2/CursorHalo/images/icon.png</IconUrl>

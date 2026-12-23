@@ -6,5 +6,6 @@
   <ItemGroup>
     <Compile Include="../RingPosition.cs" />
     <Compile Include="../RingVisibility.cs" />
+    <Compile Include="../GlowProfile.cs" />
   </ItemGroup>
 </Project>
