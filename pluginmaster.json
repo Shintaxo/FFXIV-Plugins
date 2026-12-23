@@ -80,7 +80,7 @@
     "Name": "Cursor Halo",
     "InternalName": "CursorHalo",
     "IconUrl": "https://raw.githubusercontent.com/Shintaxo/FFXIV-Plugins/d7e2fa1e0a20603bed3572ce459617b6016ab2a2/CursorHalo/images/icon.png",
-    "AssemblyVersion": "1.0.3.0",
+    "AssemblyVersion": "1.0.4.0",
     "Description": "Use /cursor or /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Shintaxo/FFXIV-Plugins",
@@ -96,11 +96,11 @@
       "ring",
       "glow"
     ],
-    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.3/CursorHalo-1.0.3.zip",
-    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.3/CursorHalo-1.0.3.zip",
-    "LastUpdate": 1798048958,
+    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.4/CursorHalo-1.0.4.zip",
+    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.4/CursorHalo-1.0.4.zip",
+    "LastUpdate": 1798049684,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "Changelog": "1.0.3: Open settings with /cursor. Both /cursor and /cursorhalo support on, off and toggle."
+    "Changelog": "1.0.4: Enable Show only in combat in /cursor to hide the ring and glow outside combat. Off by default."
   }
 ]
