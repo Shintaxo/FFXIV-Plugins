@@ -1,4 +1,4 @@
-# Cursor Halo 1.0.3
+# Cursor Halo 1.0.4
 
 Plugin für XIVLauncher mit Dalamud API 15. Der Ring folgt dem Klickpunkt. Das Plugin zeichnet keinen eigenen Mauszeiger und verändert keine Eingaben.
 
@@ -14,6 +14,7 @@ Mit simulierten Eingaben getestet. Der Test im Spiel steht aus.
 
 ## Verwendung
 
+- **Show only in combat** blendet den Ring samt Glow außerhalb von Kämpfen aus. Der Spielcursor bleibt unverändert. Die Option ist standardmäßig aus.
 - `/cursor` oder `/cursorhalo` öffnet oder schließt die Einstellungen. Änderungen werden automatisch gespeichert.
 - `/cursor on`, `/cursor off` und `/cursor toggle` steuern die Anzeige. Falls ein anderes Plugin `/cursor` belegt, funktionieren diese Befehle auch mit `/cursorhalo`.
 - **Ring color** und **Glow color** öffnen per Klick auf das Farbfeld die Farbauswahl mit Transparenz. **Cycle ring colors** wechselt die Ringfarbe alle acht Sekunden durch das gesamte Spektrum.

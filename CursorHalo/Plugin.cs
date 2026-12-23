@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Configuration;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Command;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -15,6 +16,7 @@ public sealed class Settings : IPluginConfiguration
 {
     public int Version { get; set; } = 1;
     public bool Enabled = true;
+    public bool CombatOnly;
     public bool FreezeOnPress = true;
     public float Radius = 21;
     public float Width = 3;
@@ -34,15 +36,17 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IDalamudPluginInterface host;
     private readonly ICommandManager commands;
     private readonly IClientState client;
+    private readonly ICondition conditions;
     private readonly RingPosition ring = new();
     private Settings settings;
     private bool open, dirty;
 
-    public Plugin(IDalamudPluginInterface host, ICommandManager commands, IClientState client)
+    public Plugin(IDalamudPluginInterface host, ICommandManager commands, IClientState client, ICondition conditions)
     {
         this.host = host;
         this.commands = commands;
         this.client = client;
+        this.conditions = conditions;
         settings = host.GetPluginConfig() as Settings ?? new();
         const string help = "Open Cursor Halo settings. Use on, off or toggle for quick access.";
         hasCommand = commands.AddHandler(Command, new CommandInfo(OnCommand) { HelpMessage = help });
@@ -86,7 +90,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         if (open) DrawSettings();
         if (dirty && (!open || !ImGui.IsMouseDown(ImGuiMouseButton.Left))) Save();
-        if (!settings.Enabled || !client.IsLoggedIn)
+        if (!client.IsLoggedIn || !RingVisibility.ShouldShow(settings.Enabled, settings.CombatOnly, conditions[ConditionFlag.InCombat]))
         {
             ring.Reset();
             return;
@@ -154,6 +158,7 @@ public sealed class Plugin : IDalamudPlugin
             ImGui.PushItemWidth(ImGui.GetFontSize() * 14);
             var s = settings;
             dirty |= ImGui.Checkbox("Enabled", ref s.Enabled);
+            dirty |= ImGui.Checkbox("Show only in combat", ref s.CombatOnly);
             dirty |= ImGui.Checkbox("Freeze on left/right press", ref s.FreezeOnPress);
             ImGui.Separator();
             dirty |= ImGui.SliderFloat("Radius", ref s.Radius, 8, 100, "%.0f px", ImGuiSliderFlags.AlwaysClamp);

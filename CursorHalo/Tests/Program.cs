@@ -34,3 +34,17 @@ ring.Reset();
 Check(null, null);
 Check(start, start, true);
 Console.WriteLine("Passed: first-frame movement, 500 drag frames, invalid pointer, button overlap, release, UI, opt-out, reset.");
+
+foreach (var (enabled, combatOnly, expected) in new[]
+{
+    (true, false, new[] { true, true, true }),
+    (true, true, new[] { false, true, false }),
+    (false, false, new[] { false, false, false }),
+    (false, true, new[] { false, false, false }),
+})
+{
+    for (int i = 0; i < expected.Length; i++)
+        if (RingVisibility.ShouldShow(enabled, combatOnly, i == 1) != expected[i])
+            throw new Exception($"Visibility failed: enabled={enabled}, combatOnly={combatOnly}, step={i}");
+}
+Console.WriteLine("Passed: combat entry and exit with all visibility settings.");
