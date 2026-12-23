@@ -23,10 +23,12 @@ Keep your existing plugin configuration and profiles. Back up game settings firs
 
 ## Plugins
 
-### [Cursor Halo](CursorHalo/) — 1.0.1
+### [Cursor Halo](CursorHalo/) — 1.0.2
 
 Use `/cursorhalo` to adjust the ring around the original FFXIV cursor, including
-color, thickness and optional glow. Camera drag stabilization awaits in-game testing.
+color, thickness and optional glow.
+**Freeze on left/right press** anchors the ring while either mouse button is down.
+This can also affect game window drags. In-game verification is pending.
 If you used the development DLL, disable it and remove its Dev Plugin Location
 before installing Cursor Halo from this feed. Keep your configuration.
 
