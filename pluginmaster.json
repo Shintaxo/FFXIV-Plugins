@@ -79,6 +79,7 @@
     "Author": "Shintaxo",
     "Name": "Cursor Halo",
     "InternalName": "CursorHalo",
+    "IconUrl": "https://raw.githubusercontent.com/Shintaxo/FFXIV-Plugins/d7e2fa1e0a20603bed3572ce459617b6016ab2a2/CursorHalo/images/icon.png",
     "AssemblyVersion": "1.0.3.0",
     "Description": "Use /cursor or /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.",
     "ApplicableVersion": "any",
