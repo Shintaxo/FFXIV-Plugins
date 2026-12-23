@@ -29,6 +29,8 @@ public sealed class Settings : IPluginConfiguration
 public sealed class Plugin : IDalamudPlugin
 {
     private const string Command = "/cursorhalo";
+    private const string Alias = "/cursor";
+    private readonly bool hasCommand, hasAlias;
     private readonly IDalamudPluginInterface host;
     private readonly ICommandManager commands;
     private readonly IClientState client;
@@ -42,7 +44,9 @@ public sealed class Plugin : IDalamudPlugin
         this.commands = commands;
         this.client = client;
         settings = host.GetPluginConfig() as Settings ?? new();
-        commands.AddHandler(Command, new CommandInfo(OnCommand) { HelpMessage = "Open Cursor Halo settings. Use on, off or toggle for quick access." });
+        const string help = "Open Cursor Halo settings. Use on, off or toggle for quick access.";
+        hasCommand = commands.AddHandler(Command, new CommandInfo(OnCommand) { HelpMessage = help });
+        hasAlias = commands.AddHandler(Alias, new CommandInfo(OnCommand) { HelpMessage = help });
         host.UiBuilder.Draw += Draw;
         host.UiBuilder.OpenConfigUi += Show;
         host.UiBuilder.OpenMainUi += Show;
@@ -181,7 +185,8 @@ public sealed class Plugin : IDalamudPlugin
         host.UiBuilder.Draw -= Draw;
         host.UiBuilder.OpenConfigUi -= Show;
         host.UiBuilder.OpenMainUi -= Show;
-        commands.RemoveHandler(Command);
+        if (hasAlias) commands.RemoveHandler(Alias);
+        if (hasCommand) commands.RemoveHandler(Command);
         Save();
     }
 }

@@ -1,11 +1,11 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>1.0.2.0</Version>
+    <Version>1.0.3.0</Version>
     <Author>Shintaxo</Author>
     <RepoUrl>https://github.com/Shintaxo/FFXIV-Plugins</RepoUrl>
     <Name>Cursor Halo</Name>
     <Punchline>Keep track of your FFXIV cursor with a customizable ring.</Punchline>
-    <Description>Use /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.</Description>
+    <Description>Use /cursor or /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.</Description>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Tests/**/*.cs" />
