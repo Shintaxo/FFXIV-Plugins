@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>1.0.1.0</Version>
+    <Version>1.0.2.0</Version>
     <Author>Shintaxo</Author>
     <RepoUrl>https://github.com/Shintaxo/FFXIV-Plugins</RepoUrl>
     <Name>Cursor Halo</Name>

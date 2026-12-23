@@ -4,26 +4,34 @@ namespace CursorHalo;
 
 internal sealed class RingPosition
 {
-    private Vector2? press;
-    private bool anchored;
+    private Vector2? anchor;
+    private Vector2? lastFree;
+    private bool dragging;
 
-    public Vector2 Resolve(Vector2 pointer, bool cameraDrag, bool left, bool right)
+    public Vector2? Resolve(Vector2? pointer, bool left, bool right, bool uiDrag, bool freeze)
     {
-        // Keep the first anchor across button changes and brief gaps in drag detection.
         if (!left && !right)
         {
-            Reset();
-            return pointer;
+            // The game can restore the pointer one frame after button release.
+            var result = anchor ?? pointer;
+            lastFree = result;
+            anchor = null;
+            dragging = false;
+            return result;
         }
 
-        press ??= pointer;
-        anchored |= cameraDrag;
-        return anchored ? press.Value : pointer;
+        if (!dragging)
+        {
+            dragging = true;
+            // The first pressed frame may already contain relative camera motion.
+            if (freeze && !uiDrag) anchor = lastFree ?? pointer;
+        }
+        return anchor ?? pointer;
     }
 
     public void Reset()
     {
-        press = null;
-        anchored = false;
+        anchor = lastFree = null;
+        dragging = false;
     }
 }

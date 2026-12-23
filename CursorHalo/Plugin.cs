@@ -6,7 +6,7 @@ using Dalamud.Game.Command;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
-using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using System.Runtime.InteropServices;
 
 namespace CursorHalo;
 
@@ -15,6 +15,7 @@ public sealed class Settings : IPluginConfiguration
 {
     public int Version { get; set; } = 1;
     public bool Enabled = true;
+    public bool FreezeOnPress = true;
     public float Radius = 21;
     public float Width = 3;
     public Vector4 Color = new(1, 1, .9f, 1);
@@ -68,6 +69,15 @@ public sealed class Plugin : IDalamudPlugin
         dirty = false;
     }
 
+    [DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int key);
+
+    [DllImport("user32.dll")]
+    private static extern nint GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(nint window, out uint processId);
+
     private unsafe void Draw()
     {
         if (open) DrawSettings();
@@ -78,22 +88,24 @@ public sealed class Plugin : IDalamudPlugin
             return;
         }
 
-        var pos = ImGui.GetMousePos();
-        var viewport = ImGui.GetMainViewport();
-        var input = InputManager.Instance();
-        var left = ImGui.IsMouseDown(ImGuiMouseButton.Left);
-        var right = ImGui.IsMouseDown(ImGuiMouseButton.Right);
-        // FFXIV's camera controller distinguishes world input from UI drags.
-        bool cameraDrag = input != null && (input->MouseDragActive || input->HeldMouseButtons != 0)
-                          && !ImGui.GetIO().WantCaptureMouse;
-        if (!ImGui.IsMousePosValid())
+        GetWindowThreadProcessId(GetForegroundWindow(), out var process);
+        if (process != Environment.ProcessId)
         {
             ring.Reset();
             return;
         }
-        pos = ring.Resolve(pos, cameraDrag, left, right);
-        var local = pos - viewport.Pos;
-        if (!(local.X >= 0 && local.Y >= 0 && local.X < viewport.Size.X && local.Y < viewport.Size.Y)) return;
+
+        // ImGui may lose mouse-down events while FFXIV captures the mouse.
+        // Read only the current physical left/right state, never the low toggle bit.
+        bool left = GetAsyncKeyState(0x01) < 0;
+        bool right = GetAsyncKeyState(0x02) < 0;
+        var viewport = ImGui.GetMainViewport();
+        var local = ImGui.GetMousePos() - viewport.Pos;
+        bool inside = local.X >= 0 && local.Y >= 0 && local.X < viewport.Size.X && local.Y < viewport.Size.Y;
+        var center = ring.Resolve(inside ? local : null, left, right,
+                                  ImGui.IsAnyItemActive(), settings.FreezeOnPress);
+        if (center is not { } point) return;
+        var pos = viewport.Pos + point;
         var ui = RaptureAtkModule.Instance();
         if (ui == null || !ui->IsCursorVisible()) return;
         Paint(ImGui.GetForegroundDrawList(viewport), pos);
@@ -138,6 +150,7 @@ public sealed class Plugin : IDalamudPlugin
             ImGui.PushItemWidth(ImGui.GetFontSize() * 14);
             var s = settings;
             dirty |= ImGui.Checkbox("Enabled", ref s.Enabled);
+            dirty |= ImGui.Checkbox("Freeze on left/right press", ref s.FreezeOnPress);
             ImGui.Separator();
             dirty |= ImGui.SliderFloat("Radius", ref s.Radius, 8, 100, "%.0f px", ImGuiSliderFlags.AlwaysClamp);
             dirty |= ImGui.SliderFloat("Thickness", ref s.Width, 1, 10, "%.1f px", ImGuiSliderFlags.AlwaysClamp);

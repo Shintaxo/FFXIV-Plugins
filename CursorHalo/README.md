@@ -1,4 +1,4 @@
-# Cursor Halo 1.0.1
+# Cursor Halo 1.0.2
 
 Plugin für XIVLauncher mit Dalamud API 15. Der Ring folgt dem Klickpunkt. Das Plugin zeichnet keinen eigenen Mauszeiger und verändert keine Eingaben.
 
@@ -8,7 +8,9 @@ Plugin für XIVLauncher mit Dalamud API 15. Der Ring folgt dem Klickpunkt. Das P
 2. Unter **Custom Plugin Repositories** den [gemeinsamen Feed](https://raw.githubusercontent.com/Shintaxo/FFXIV-Plugins/main/pluginmaster.json) einmalig hinzufügen und aktivieren, sofern er noch fehlt.
 3. In `/xlplugins` die Liste aktualisieren und **Cursor Halo** installieren. Weitere Releases erscheinen dort als Updates.
 
-Beim Drehen der Kamera soll der Ring am Klickpunkt bleiben, bis beide Maustasten losgelassen werden. Diese Änderung wurde mit simulierten Eingaben getestet. Der Test im Spiel steht aus.
+**Freeze on left/right press** hält den Ring an der letzten Position vor dem Klick fest. Das Plugin liest dafür den Zustand beider Maustasten über Windows, solange FFXIV im Vordergrund ist. Auch beim Ziehen von Spielmenüs kann der Ring stehen bleiben. Der Cursor selbst bleibt frei beweglich. Die Option lässt sich über `/cursorhalo` abschalten.
+
+Mit simulierten Eingaben getestet. Der Test im Spiel steht aus.
 
 ## Verwendung
 
