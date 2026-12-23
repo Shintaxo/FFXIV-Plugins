@@ -79,8 +79,8 @@
     "Author": "Shintaxo",
     "Name": "Cursor Halo",
     "InternalName": "CursorHalo",
-    "AssemblyVersion": "1.0.2.0",
-    "Description": "Use /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.",
+    "AssemblyVersion": "1.0.3.0",
+    "Description": "Use /cursor or /cursorhalo to adjust the ring, colors and optional glow. Leaves the game cursor unchanged.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Shintaxo/FFXIV-Plugins",
     "DalamudApiLevel": 15,
@@ -95,11 +95,11 @@
       "ring",
       "glow"
     ],
-    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.2/CursorHalo-1.0.2.zip",
-    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.2/CursorHalo-1.0.2.zip",
-    "LastUpdate": 1798044627,
+    "DownloadLinkInstall": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.3/CursorHalo-1.0.3.zip",
+    "DownloadLinkUpdate": "https://github.com/Shintaxo/FFXIV-Plugins/releases/download/cursorhalo-v1.0.3/CursorHalo-1.0.3.zip",
+    "LastUpdate": 1798048958,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "Changelog": "1.0.2: Freeze on left/right press now reads physical mouse buttons. The ring may also stay in place while dragging game windows. Toggle this option via /cursorhalo. In-game verification pending."
+    "Changelog": "1.0.3: Open settings with /cursor. Both /cursor and /cursorhalo support on, off and toggle."
   }
 ]
